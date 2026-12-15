@@ -1,0 +1,63 @@
+public super class TetrisGame extends javax/microedition/midlet/MIDlet version 52:0
+{
+  private Field canvas:"LTetrisGame$TetrisCanvas;";
+
+  public Method "<init>":"()V"
+    stack 1  locals 1
+  {
+         aload_0;
+         invokespecial     Method javax/microedition/midlet/MIDlet."<init>":"()V";
+         return;
+  }
+
+  public Method startApp:"()V"
+    stack 3  locals 1
+  {
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         ifnonnull         L29;
+         aload_0;
+         new               class TetrisGame$TetrisCanvas;
+         dup;
+         invokespecial     Method TetrisGame$TetrisCanvas."<init>":"()V";
+         putfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         aload_0;
+         invokestatic      Method javax/microedition/lcdui/Display.getDisplay:"(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;";
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         invokevirtual     Method javax/microedition/lcdui/Display.setCurrent:"(Ljavax/microedition/lcdui/Displayable;)V";
+  L29:   stack_frame_type  same;
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         invokevirtual     Method TetrisGame$TetrisCanvas.resume:"()V";
+         return;
+  }
+
+  public Method pauseApp:"()V"
+    stack 1  locals 1
+  {
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         ifnull            L14;
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         invokevirtual     Method TetrisGame$TetrisCanvas.pause:"()V";
+  L14:   stack_frame_type  same;
+         return;
+  }
+
+  public Method destroyApp:"(Z)V"
+    stack 1  locals 2
+  {
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         ifnull            L14;
+         aload_0;
+         getfield          Field canvas:"LTetrisGame$TetrisCanvas;";
+         invokevirtual     Method TetrisGame$TetrisCanvas.stop:"()V";
+  L14:   stack_frame_type  same;
+         return;
+  }
+
+  InnerClass               static TetrisCanvas = class TetrisGame$TetrisCanvas of class TetrisGame;
+} // end Class TetrisGame
